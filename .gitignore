@@ -1,0 +1,11 @@
+# Everything is ignored except the files listed here, so nothing else gets published by accident.
+/*
+!/.github/
+!/.gitignore
+!/README.md
+!/jobs.json
+!/scenes/
+/scenes/*
+!/scenes/kit.py
+!/scenes/engine.py
+!/scenes/engine_fire.py
