@@ -1,0 +1,5 @@
+{
+ "jobs": [
+  { "name": "test-i4", "cmd": "python scenes/engine.py i4 .3 8 0:2" }
+ ]
+}
