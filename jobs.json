@@ -1,20 +1,5 @@
-{"jobs": [
-  {"name": "fire3-0000", "cmd": "python scenes/v12_exhaust/shots.py fire .8 24 0:50"},
-  {"name": "fire3-0050", "cmd": "python scenes/v12_exhaust/shots.py fire .8 24 50:100"},
-  {"name": "fire3-0100", "cmd": "python scenes/v12_exhaust/shots.py fire .8 24 100:150"},
-  {"name": "fire3-0150", "cmd": "python scenes/v12_exhaust/shots.py fire .8 24 150:200"},
-  {"name": "fire3-0200", "cmd": "python scenes/v12_exhaust/shots.py fire .8 24 200:250"},
-  {"name": "fire3-0250", "cmd": "python scenes/v12_exhaust/shots.py fire .8 24 250:300"},
-  {"name": "fire3-0300", "cmd": "python scenes/v12_exhaust/shots.py fire .8 24 300:350"},
-  {"name": "fire3-0350", "cmd": "python scenes/v12_exhaust/shots.py fire .8 24 350:400"},
-  {"name": "fire3-0400", "cmd": "python scenes/v12_exhaust/shots.py fire .8 24 400:450"},
-  {"name": "fire3-0450", "cmd": "python scenes/v12_exhaust/shots.py fire .8 24 450:500"},
-  {"name": "fire3-0500", "cmd": "python scenes/v12_exhaust/shots.py fire .8 24 500:550"},
-  {"name": "fire3-0550", "cmd": "python scenes/v12_exhaust/shots.py fire .8 24 550:600"},
-  {"name": "fire3-0600", "cmd": "python scenes/v12_exhaust/shots.py fire .8 24 600:650"},
-  {"name": "fire3-0650", "cmd": "python scenes/v12_exhaust/shots.py fire .8 24 650:700"},
-  {"name": "fire3-0700", "cmd": "python scenes/v12_exhaust/shots.py fire .8 24 700:750"},
-  {"name": "fire3-0750", "cmd": "python scenes/v12_exhaust/shots.py fire .8 24 750:800"},
-  {"name": "fire3-0800", "cmd": "python scenes/v12_exhaust/shots.py fire .8 24 800:850"},
-  {"name": "fire3-0850", "cmd": "python scenes/v12_exhaust/shots.py fire .8 24 850:879"}
-]}
+{
+ "jobs": [
+  { "name": "test-i4", "cmd": "python scenes/engine.py i4 .3 8 0:2" }
+ ]
+}
