@@ -1,7 +1,10 @@
 """Routes for the twelve pipes. x = rearward, y = side, z = up. One unit = 100 mm."""
 import numpy as np
-from scipy.spatial import cKDTree
-from scipy.ndimage import gaussian_filter1d as gf
+try:                    # only needed to work the routes out again; pipes.npz holds the result
+    from scipy.spatial import cKDTree
+    from scipy.ndimage import gaussian_filter1d as gf
+except ImportError:
+    pass
 T=np.radians(20);C0=np.array([4.75,0,1.95]);U=np.array([np.cos(T),0,-np.sin(T)]);Wv=np.array([np.sin(T),0,np.cos(T)]);Y=np.array([0,1.,0])
 def loc(u,y,w):return C0+U*u+Y*y+Wv*w
 UM,WM=4.0,-.35
