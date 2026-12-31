@@ -6,12 +6,13 @@ from kit import *
 SHOT=sys.argv[1];a,b=map(int,sys.argv[2].split(':'));K=float(sys.argv[3]) if len(sys.argv)>3 else 1.;SPP=int(sys.argv[4]) if len(sys.argv)>4 else 20
 os.makedirs('frames',exist_ok=True);ez=lambda u:(lambda x:x*x*x*(x*(6*x-15)+10))(min(1,max(0,u)));mix=lambda p,q,u:[x+(y-x)*u for x,y in zip(p,q)]
 def aim(cam,p,t,l):cam.location=p;cam.rotation_euler=(Vector(t)-Vector(p)).to_track_quat('-Z','Y').to_euler();cam.data.lens=l
+REV=[3267,3281,3306,3344,3407,3502,3618,3735,3849,3970,4108,4259,4417,4573,4726,4890,5073,5264,5446,5622,5791,5929,6017,6052,6013,5884,5715,5574,5477,5399,5328,5261,5196,5132,5070,5017,4976,4942,4893,4816,4719,4622,4534,4451,4363,4259,4140,4017,3900,3796,3707,3632,3567,3517,3479,3446,3416,3386,3356,3326,3304,3308,3359,3447,3548,3652,3757,3861,3961,4061,4165,4279,4421,4604,4812,5018,5216,5419,5632,5831,5978,6053,6047,5944,5781,5622,5506,5427,5366,5323,5307,5313,5324,5336,5345,5344,5322,5272,5199,5117,5033,4949,4863,4781,4703,4624,4541,4453,4360,4268,4192,4134,4091,4049,3990,3910,3819,3731,3673,3672,3721,3791,3865,3938,4017,4106,4207,4319,4451,4618,4821,5032,5222,5385,5530,5673,5818,5943,6021,6028,5939,5784,5631,5514,5430,5360,5294,5229,5164,5099,5035,4971,4899,4808,4705,4604,4508,4407,4300,4199]      # engine speed (rpm) per frame, measured from a recording of the real car
 if SHOT in('engine','eight'):
     import m196
     reset();G=m196.build(block=None,half=1)
     for q in(((-6,-9,10),(7,7),1500,(1,.97,.92),(0,0,1.5)),((-9,7,5),(3,8),800,(.62,.78,1),(0,0,1.5)),((9,2,8),(8,3),900,(.75,.86,1),(0,0,1.5)),((0,0,12),(10,4),600,(1,1,1),(0,0,1))):light(*q)
     w,h=1080,1240;kit.setup(int(w*K),int(h*K),SPP,.4);cam=camera((5,0,1),(0,0,1));s=bpy.context.scene;s.cycles.transparent_max_bounces=24
-    if SHOT=='engine':N=156;deg=lambda f:-30+(7*f if f<18 else 126+(f-18)*7+(min(f-18,40)**2)*.55+max(0,f-58)*44)
+    if SHOT=='engine':N=156;_d=np.r_[0,np.cumsum(np.array(REV)*50/6100)];deg=lambda f:-30+float(np.interp(f+1,np.arange(len(_d)),_d))
     else:N=180;deg=lambda f:30+6*f
     # poses vao para keyframes, para o borrao de movimento
     mv=[G['ck'],G['sh_i'],G['sh_e']]+[o for q in G['p'] for o in q[2:4]]+[o for q in G['v'] for o in q[2:4]]+[e for e,_ in G['idle']]

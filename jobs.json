@@ -1,5 +1,22 @@
 {
  "jobs": [
-  { "name": "test-i4", "cmd": "python scenes/engine.py i4 .3 8 0:2" }
+  {"name": "engine-000", "cmd": "python scenes/valves_anim.py engine 0:9 1 20"},
+  {"name": "engine-009", "cmd": "python scenes/valves_anim.py engine 9:18 1 20"},
+  {"name": "engine-018", "cmd": "python scenes/valves_anim.py engine 18:27 1 20"},
+  {"name": "engine-027", "cmd": "python scenes/valves_anim.py engine 27:36 1 20"},
+  {"name": "engine-036", "cmd": "python scenes/valves_anim.py engine 36:45 1 20"},
+  {"name": "engine-045", "cmd": "python scenes/valves_anim.py engine 45:54 1 20"},
+  {"name": "engine-054", "cmd": "python scenes/valves_anim.py engine 54:63 1 20"},
+  {"name": "engine-063", "cmd": "python scenes/valves_anim.py engine 63:72 1 20"},
+  {"name": "engine-072", "cmd": "python scenes/valves_anim.py engine 72:81 1 20"},
+  {"name": "engine-081", "cmd": "python scenes/valves_anim.py engine 81:90 1 20"},
+  {"name": "engine-090", "cmd": "python scenes/valves_anim.py engine 90:99 1 20"},
+  {"name": "engine-099", "cmd": "python scenes/valves_anim.py engine 99:108 1 20"},
+  {"name": "engine-108", "cmd": "python scenes/valves_anim.py engine 108:117 1 20"},
+  {"name": "engine-117", "cmd": "python scenes/valves_anim.py engine 117:126 1 20"},
+  {"name": "engine-126", "cmd": "python scenes/valves_anim.py engine 126:135 1 20"},
+  {"name": "engine-135", "cmd": "python scenes/valves_anim.py engine 135:144 1 20"},
+  {"name": "engine-144", "cmd": "python scenes/valves_anim.py engine 144:153 1 20"},
+  {"name": "engine-153", "cmd": "python scenes/valves_anim.py engine 153:156 1 20"}
  ]
 }
