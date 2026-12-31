@@ -4,7 +4,7 @@ NAME,K,SPP,RNG=sys.argv[1],float(sys.argv[2]),int(sys.argv[3]),sys.argv[4]
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from model import *
 import time,model
-N={'hook':211,'fire':293,'follow':237,'usual':224,'keep':115,'meet':166,'echo':258,'end':212}[NAME]
+N={'intro':156,'hook':211,'fire':293,'follow':237,'usual':224,'keep':115,'meet':166,'echo':258,'end':212}[NAME]
 def ez(x):x=max(0,min(1,x));return x*x*x*(x*(6*x-15)+10)
 def sm(x):x=max(0,min(1,x));return x*x*(3-2*x)
 A3=lambda *a:np.array(a,float)
@@ -13,7 +13,7 @@ def path(keys,u):
     """Smooth way through (u, value) keys."""
     k=[q[0] for q in keys];V=np.array([q[1] for q in keys],float);i=max(0,min(len(k)-2,int(np.searchsorted(k,u))-1));w=ez((u-k[i])/(k[i+1]-k[i]));return (V[i]+(V[i+1]-V[i])*w).tolist()
 L_=lambda u,y,w:[float(q) for q in loc(u,y,w)]
-W_={'hook':(1080,1500),'fire':(1080,1240),'follow':(1080,1400),'usual':(1080,620),'keep':(1080,1240),'meet':(1080,1340),'echo':(1080,430),'end':(1080,1400)}[NAME]
+W_={'intro':(1080,1500),'hook':(1080,1500),'fire':(1080,1240),'follow':(1080,1400),'usual':(1080,620),'keep':(1080,1240),'meet':(1080,1340),'echo':(1080,430),'end':(1080,1400)}[NAME]
 def rpm(t):return 1000+9200*sm((t-.5)/4.0)
 def base(i):return dict(size=[int(W_[0]*K)//2*2,int(W_[1]*K)//2*2],spp=SPP,base=.9,gain=2.6,dim=.6,w=7)
 def low_on(v):
@@ -21,6 +21,9 @@ def low_on(v):
 model.low_on=low_on
 def job(i):
     t=i/30;j=base(i)
+    if NAME=='intro':                               # the engine alone: heat and pulses follow the revs, then it hands over to 'hook'
+        u=ez(t/5.2);e=lambda x:sm(x/4.3)*(1-sm((x-4.4)/.8))
+        j.update(cam=[path([(0,L_(11.4,-2.2,1.7)),(1,[12.6,-3.6,9.2])],u),path([(0,L_(5.0,0,-.33)),(1,[2.3,-.1,2.3])],u),58+12*u],deg=250-sum(4.2+9*e(k/30) for k in range(i,N)),inner=.45*(1-u)+.15*u+.25*e(t),base=.18+.27*sm(t/5.2)+.5*e(t),tail=.75*u+.08*(1-u))
     if NAME=='hook':
         u=ez((t-.7)/5.2);j.update(cam=[path([(0,[12.6,-3.6,9.2]),(1,[21,0,12.5])],u),path([(0,[2.3,-.1,2.3]),(1,[4.3,0,.75])],u),70-6*u],deg=250+4.2*i,inner=.15+.25*sm(t/4),base=.45+.45*sm(t/3))
     if NAME=='fire':
