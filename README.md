@@ -3,6 +3,7 @@
 Python scenes that draw animated engine models in Blender, and the workflow that renders them.
 
 - `scenes/engine.py` and `scenes/engine_fire.py`: engines (`i4`, `i6`, `v8`, `v10`, `v12`) with moving cranks, pistons and valves.
+- `scenes/valves_anim.py`: a valve closed by a spring, a springless (desmodromic) valve and a straight eight that uses them; geometry in `cams.py`, `desmo.py` and `m196.py`.
 - `scenes/kit.py`: shared shapes, materials, lights and render settings.
 - `jobs.json`: the shots to render. Each has a `name` and a `cmd` whose last argument is a frame range, such as `0:24`.
 
