@@ -13,3 +13,9 @@
 !/scenes/desmo.py
 !/scenes/m196.py
 !/scenes/valves_anim.py
+!/scenes/v12_exhaust/
+/scenes/v12_exhaust/*
+!/scenes/v12_exhaust/model.py
+!/scenes/v12_exhaust/pipes.py
+!/scenes/v12_exhaust/pipes.npz
+!/scenes/v12_exhaust/shots.py
